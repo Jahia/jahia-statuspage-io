@@ -15,7 +15,7 @@ The same logic is available as a website component through the `jnt:statuspageIo
 
 ## Requirements
 
-- Jahia 8.2.2.1 or later
+- Jahia 8.2.3.11 or later
 - Jahia modules: `app-shell` 4.1 or later, `graphql-dxm-provider`
 
 ## Configuration
