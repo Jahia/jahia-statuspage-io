@@ -64,7 +64,7 @@ A configuration panel is available in the Jahia administration under **Configura
 
 ## Building
 
-The build requires Maven and uses the `frontend-maven-plugin` to download Node.js (v22.6.0) and Yarn (v1.22.21) automatically.
+The build requires Maven and uses the `frontend-maven-plugin` to download Node.js (v22.20.0) automatically, and runs Yarn 4 through Corepack (`packageManager` of `package.json`).
 
 **Production build (used by Maven):**
 ```bash
