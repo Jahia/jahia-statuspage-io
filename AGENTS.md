@@ -6,7 +6,7 @@ Jahia OSGi module that integrates Statuspage.io: injects a status banner on the 
 
 - **artifactId**: `jahia-statuspage-io` | **version**: `1.0.3-SNAPSHOT`
 - **Java package**: `org.jahia.community.statuspageio`
-- **jahia-depends**: `default,graphql-dxm-provider`
+- **jahia-depends**: `default,app-shell=4.1,graphql-dxm-provider`
 - **OSGi config PID**: `org.jahia.community.statuspageio`
 - Config uses `@Designate` / `@Component(configurationPid = ...)` pattern
 

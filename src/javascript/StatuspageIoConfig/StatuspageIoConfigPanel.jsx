@@ -3,7 +3,7 @@ import {ApolloClient, ApolloProvider, InMemoryCache, useMutation, useQuery} from
 import {Button, Field, Input} from '@jahia/moonstone';
 import {useTranslation} from 'react-i18next';
 import {GET_STATUSPAGE_CONFIG, UPDATE_STATUSPAGE_CONFIG} from './StatuspageIoConfigPanel.gql';
-import styles from './StatuspageIoConfigPanel.scss';
+import styles from './StatuspageIoConfigPanel.module.scss';
 
 const client = new ApolloClient({
     uri: `${window.contextJsParameters.contextPath}/modules/graphql`,

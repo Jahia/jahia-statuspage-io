@@ -16,7 +16,7 @@ The same logic is available as a website component through the `jnt:statuspageIo
 ## Requirements
 
 - Jahia 8.2.2.1 or later
-- Jahia modules: `graphql-dxm-provider`
+- Jahia modules: `app-shell` 4.1 or later, `graphql-dxm-provider`
 
 ## Configuration
 
@@ -76,17 +76,11 @@ mvn clean install
 mvn clean install -Pdev
 ```
 
-**Frontend only:**
+**Frontend only** (Vite and `@jahia/vite-federation-plugin`, Yarn 4 through Corepack):
 ```bash
-yarn build             # development build
-yarn build:production  # production build
+yarn build             # production build
 yarn watch             # watch mode
-```
-
-**Bundle analysis:**
-```bash
-yarn build:analyze
-yarn build:production-analyze
+yarn test              # Vitest unit tests with coverage
 ```
 
 ## Project structure

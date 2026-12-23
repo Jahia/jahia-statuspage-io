@@ -2,8 +2,8 @@
 // The panel consumes t('label.admin.<key>'); a missing key would render the raw key
 // in the admin UI, and a French drift would silently fall back to English.
 
-const en = require('../../../main/resources/javascript/locales/en.json');
-const fr = require('../../../main/resources/javascript/locales/fr.json');
+import en from '../../../main/resources/javascript/locales/en.json';
+import fr from '../../../main/resources/javascript/locales/fr.json';
 
 // Keys consumed by StatuspageIoConfigPanel.jsx (as label.admin.<key>).
 const CONSUMED_KEYS = [
