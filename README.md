@@ -15,8 +15,8 @@ The same logic is available as a website component through the `jnt:statuspageIo
 
 ## Requirements
 
-- Jahia 8.2.2.1 or later
-- Jahia modules: `graphql-dxm-provider`
+- Jahia 8.2.3.11 or later
+- Jahia modules: `app-shell` 4.1 or later, `graphql-dxm-provider`
 
 ## Configuration
 
@@ -64,7 +64,7 @@ A configuration panel is available in the Jahia administration under **Configura
 
 ## Building
 
-The build requires Maven and uses the `frontend-maven-plugin` to download Node.js (v22.6.0) and Yarn (v1.22.21) automatically.
+The build requires Maven and uses the `frontend-maven-plugin` to download Node.js (v22.20.0) automatically, and runs Yarn 4 through Corepack (`packageManager` of `package.json`).
 
 **Production build (used by Maven):**
 ```bash
@@ -76,17 +76,11 @@ mvn clean install
 mvn clean install -Pdev
 ```
 
-**Frontend only:**
+**Frontend only** (Vite and `@jahia/vite-federation-plugin`, Yarn 4 through Corepack):
 ```bash
-yarn build             # development build
-yarn build:production  # production build
+yarn build             # production build
 yarn watch             # watch mode
-```
-
-**Bundle analysis:**
-```bash
-yarn build:analyze
-yarn build:production-analyze
+yarn test              # Vitest unit tests with coverage
 ```
 
 ## Project structure

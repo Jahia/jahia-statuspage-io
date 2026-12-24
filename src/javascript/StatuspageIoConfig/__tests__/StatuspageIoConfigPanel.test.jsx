@@ -1,4 +1,5 @@
 import React from 'react';
+import {vi} from 'vitest';
 import {render, screen, fireEvent, waitFor} from '@testing-library/react';
 import {useMutation, useQuery} from '@apollo/client';
 import {StatuspageIoConfigPanel} from '../StatuspageIoConfigPanel';
@@ -19,7 +20,7 @@ describe('StatuspageIoConfigPanel', () => {
     });
 
     test('announces success in the live region after a successful save', async () => {
-        const updateConfig = jest.fn(() => Promise.resolve({data: {statuspageIo: {updateConfig: true}}}));
+        const updateConfig = vi.fn(() => Promise.resolve({data: {statuspageIo: {updateConfig: true}}}));
         mockUseMutation.mockReturnValue([updateConfig, {loading: false}]);
 
         render(<StatuspageIoConfigPanel/>);
@@ -42,7 +43,7 @@ describe('StatuspageIoConfigPanel', () => {
     });
 
     test('announces an error in the alert region when the save fails', async () => {
-        const updateConfig = jest.fn(() => Promise.reject(new Error('boom')));
+        const updateConfig = vi.fn(() => Promise.reject(new Error('boom')));
         mockUseMutation.mockReturnValue([updateConfig, {loading: false}]);
 
         render(<StatuspageIoConfigPanel/>);
@@ -62,7 +63,7 @@ describe('StatuspageIoConfigPanel', () => {
 
     test('shows a loading region while the query is in flight', () => {
         mockUseQuery.mockReturnValue({data: undefined, loading: true, error: undefined});
-        mockUseMutation.mockReturnValue([jest.fn(), {loading: false}]);
+        mockUseMutation.mockReturnValue([vi.fn(), {loading: false}]);
 
         render(<StatuspageIoConfigPanel/>);
 

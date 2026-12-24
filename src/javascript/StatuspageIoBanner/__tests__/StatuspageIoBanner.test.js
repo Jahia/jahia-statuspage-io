@@ -1,3 +1,4 @@
+import {vi} from 'vitest';
 import {statuspageIoBanner} from '../StatuspageIoBanner';
 
 const VALID_PAGE_ID = 'valid-page';
@@ -21,7 +22,7 @@ describe('statuspageIoBanner (DOM)', () => {
         originalMatchMedia = window.matchMedia;
         originalFetch = global.fetch;
         // The jsdom environment does not implement fetch; provide a benign default so announceStatus resolves.
-        global.fetch = jest.fn().mockResolvedValue({
+        global.fetch = vi.fn().mockResolvedValue({
             ok: true,
             json: () => Promise.resolve({status: {description: ''}})
         });
@@ -30,8 +31,8 @@ describe('statuspageIoBanner (DOM)', () => {
     afterEach(() => {
         window.matchMedia = originalMatchMedia;
         global.fetch = originalFetch;
-        jest.useRealTimers();
-        jest.restoreAllMocks();
+        vi.useRealTimers();
+        vi.restoreAllMocks();
     });
 
     // -------------------------------------------------------------------------
@@ -73,7 +74,7 @@ describe('statuspageIoBanner (DOM)', () => {
     // -------------------------------------------------------------------------
     describe('announceStatus fetch', () => {
         test('fetches the public status.json endpoint for the page id', async () => {
-            global.fetch = jest.fn().mockResolvedValue({
+            global.fetch = vi.fn().mockResolvedValue({
                 ok: true,
                 json: () => Promise.resolve({status: {description: 'All Systems Operational'}})
             });
@@ -87,7 +88,7 @@ describe('statuspageIoBanner (DOM)', () => {
         });
 
         test('leaves the live region empty and never throws when the response is not ok', async () => {
-            global.fetch = jest.fn().mockResolvedValue({ok: false, json: () => Promise.resolve({})});
+            global.fetch = vi.fn().mockResolvedValue({ok: false, json: () => Promise.resolve({})});
 
             expect(() => statuspageIoBanner(VALID_PAGE_ID)).not.toThrow();
             await flushPromises();
@@ -96,7 +97,7 @@ describe('statuspageIoBanner (DOM)', () => {
         });
 
         test('leaves the live region empty and never throws when the fetch rejects', async () => {
-            global.fetch = jest.fn().mockRejectedValue(new Error('network down'));
+            global.fetch = vi.fn().mockRejectedValue(new Error('network down'));
 
             expect(() => statuspageIoBanner(VALID_PAGE_ID)).not.toThrow();
             await flushPromises();
@@ -110,7 +111,7 @@ describe('statuspageIoBanner (DOM)', () => {
     // -------------------------------------------------------------------------
     describe('live region', () => {
         test('creates a visually-hidden polite status region', async () => {
-            global.fetch = jest.fn().mockResolvedValue({
+            global.fetch = vi.fn().mockResolvedValue({
                 ok: true,
                 json: () => Promise.resolve({status: {description: 'Partial Outage'}})
             });
@@ -145,7 +146,7 @@ describe('statuspageIoBanner (DOM)', () => {
     // -------------------------------------------------------------------------
     describe('prefers-reduced-motion', () => {
         test('applies the slide transition when motion is allowed', () => {
-            window.matchMedia = jest.fn().mockReturnValue({matches: true});
+            window.matchMedia = vi.fn().mockReturnValue({matches: true});
 
             statuspageIoBanner(VALID_PAGE_ID);
 
@@ -154,7 +155,7 @@ describe('statuspageIoBanner (DOM)', () => {
         });
 
         test('disables the transition when reduced motion is preferred', () => {
-            window.matchMedia = jest.fn().mockReturnValue({matches: false});
+            window.matchMedia = vi.fn().mockReturnValue({matches: false});
 
             statuspageIoBanner(VALID_PAGE_ID);
 
@@ -214,7 +215,7 @@ describe('statuspageIoBanner (DOM)', () => {
     // -------------------------------------------------------------------------
     describe('focus management on dismiss', () => {
         test('moves focus to <main> and hides the frame after the transition', () => {
-            jest.useFakeTimers();
+            vi.useFakeTimers();
             document.body.innerHTML = '<main></main>';
 
             statuspageIoBanner(VALID_PAGE_ID);
@@ -242,7 +243,7 @@ describe('statuspageIoBanner (DOM)', () => {
 
             // The display:none is deferred until the 1s slide-out transition completes.
             expect(frame.style.display).not.toBe('none');
-            jest.advanceTimersByTime(1000);
+            vi.advanceTimersByTime(1000);
             expect(frame.style.display).toBe('none');
         });
     });

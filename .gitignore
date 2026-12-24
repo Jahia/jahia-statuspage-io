@@ -25,3 +25,9 @@ src/main/resources/javascript/apps/
 release.properties
 pom.xml.releaseBackup
 .claude
+
+# Test coverage reports
+coverage/
+
+# Vite federation plugin temporary files
+.__*
