@@ -139,7 +139,7 @@ const ConfigForm = () => {
                 <p className={styles.statuspageio_intro}>{t('label.admin.intro')}</p>
 
                 <div className={styles.statuspageio_form}>
-                    <Field label={t('label.admin.pageId')} id="statuspageio-pageId">
+                    <Field label={t('label.admin.pageId')} id="statuspageio-pageId" className={styles.statuspageio_field}>
                         <Input
                             required
                             inputRef={pageIdRef}

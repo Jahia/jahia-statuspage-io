@@ -71,6 +71,15 @@
   max-width: 720px;
 }
 
+/* The doubled class outranks the padding of the Moonstone Field: the field lines up with the text above it. */
+.statuspageio_field.statuspageio_field {
+  padding: 0;
+}
+
+.statuspageio_input {
+  width: min(420px, 100%);
+}
+
 /* The doubled class outranks the light border of the Moonstone Input. #767676 on white = 4.54:1 (SC 1.4.11). */
 .statuspageio_input.statuspageio_input {
   border-color: #767676;
