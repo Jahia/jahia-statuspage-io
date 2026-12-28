@@ -1,6 +1,6 @@
 import React from 'react';
 import {vi} from 'vitest';
-import {render, screen, fireEvent, waitFor} from '@testing-library/react';
+import {render, screen, fireEvent, waitFor, within} from '@testing-library/react';
 import {useMutation, useQuery} from '@apollo/client';
 import {StatuspageIoConfigPanel} from '../StatuspageIoConfigPanel';
 
@@ -17,6 +17,17 @@ describe('StatuspageIoConfigPanel', () => {
             loading: false,
             error: undefined
         });
+    });
+
+    test('shows the title, Cancel and Save in the page header', () => {
+        mockUseMutation.mockReturnValue([vi.fn(), {loading: false}]);
+
+        render(<StatuspageIoConfigPanel/>);
+
+        const header = within(screen.getByRole('banner'));
+        expect(header.getByRole('heading', {level: 1, name: 'label.admin.config'})).toBeInTheDocument();
+        expect(header.getByRole('button', {name: 'label.admin.cancel'})).toBeEnabled();
+        expect(header.getByRole('button', {name: 'label.admin.save'})).toBeEnabled();
     });
 
     test('announces success in the live region after a successful save', async () => {

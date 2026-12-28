@@ -23,6 +23,7 @@ describe('Statuspage.io Configuration', () => {
         cy.get('#statuspageio-pageId').should('be.visible');
 
         // Action buttons
+        cy.contains('h1', 'Statuspage.io').should('be.visible');
         cy.contains('button', 'Save').should('be.visible');
         cy.contains('button', 'Cancel').should('be.visible');
     });
