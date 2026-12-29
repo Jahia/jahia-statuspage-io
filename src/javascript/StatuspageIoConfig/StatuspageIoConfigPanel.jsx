@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {ApolloClient, ApolloProvider, InMemoryCache, useMutation, useQuery} from '@apollo/client';
-import {Button, Field, Input} from '@jahia/moonstone';
+import {Button, Field, Header, Input, LayoutContent, Paper} from '@jahia/moonstone';
 import {useTranslation} from 'react-i18next';
 import {GET_STATUSPAGE_CONFIG, UPDATE_STATUSPAGE_CONFIG} from './StatuspageIoConfigPanel.gql';
 import styles from './StatuspageIoConfigPanel.module.scss';
@@ -41,11 +41,19 @@ const ConfigForm = () => {
     }, [saveStatus]);
 
     if (loading) {
-        return <div className={styles.statuspageio_loading} role="status">{t('label.admin.loading')}</div>;
+        return (
+            <LayoutContent hasPadding className={styles.statuspageio_layout} header={<Header title={t('label.admin.config')}/>}>
+                <div className={styles.statuspageio_loading} role="status">{t('label.admin.loading')}</div>
+            </LayoutContent>
+        );
     }
 
     if (error) {
-        return <div className={styles.statuspageio_error} role="alert">{t('label.admin.error')}: {error.message}</div>;
+        return (
+            <LayoutContent hasPadding className={styles.statuspageio_layout} header={<Header title={t('label.admin.config')}/>}>
+                <div className={styles.statuspageio_error} role="alert">{t('label.admin.error')}: {error.message}</div>
+            </LayoutContent>
+        );
     }
 
     const handleSave = async () => {
@@ -68,7 +76,47 @@ const ConfigForm = () => {
     const alertMessage = saveStatus === 'error' ? t('label.admin.saveError') : '';
 
     return (
-        <div className={styles.statuspageio_root}>
+        <LayoutContent
+            hasPadding
+            className={styles.statuspageio_layout}
+            header={
+                <>
+                    <Header
+                        title={t('label.admin.config')}
+                        mainActions={
+                            <>
+                                <Button
+                                    type="button"
+                                    size="big"
+                                    variant="ghost"
+                                    label={t('label.admin.cancel')}
+                                    isDisabled={saving}
+                                    onClick={handleCancel}
+                                />
+                                <Button
+                                    buttonRef={saveBtnRef}
+                                    type="button"
+                                    size="big"
+                                    label={saving ? t('label.admin.saving') : t('label.admin.save')}
+                                    isDisabled={saving}
+                                    onClick={handleSave}
+                                />
+                            </>
+                        }
+                    />
+                    {saveStatus === 'success' && (
+                        <div aria-hidden="true" className={`${styles.statuspageio_alert} ${styles.statuspageio_headerAlert} ${styles['statuspageio_alert--success']}`}>
+                            {t('label.admin.saved')}
+                        </div>
+                    )}
+                    {saveStatus === 'error' && (
+                        <div aria-hidden="true" className={`${styles.statuspageio_alert} ${styles.statuspageio_headerAlert} ${styles['statuspageio_alert--error']}`}>
+                            {t('label.admin.saveError')}
+                        </div>
+                    )}
+                </>
+            }
+        >
             {/* Single persistent live regions, updated via state (never remounted). */}
             <output
                 role="status"
@@ -87,31 +135,17 @@ const ConfigForm = () => {
                 {alertMessage}
             </div>
 
-            <div className={styles.statuspageio_page_header}>
-                <h2>{t('label.admin.config')}</h2>
-            </div>
-            <div className={styles.statuspageio_container}>
-                <div className={styles.statuspageio_intro}>
-                    <p>{t('label.admin.intro')}</p>
-                </div>
-
-                {saveStatus === 'success' && (
-                    <div aria-hidden="true" className={`${styles.statuspageio_alert} ${styles['statuspageio_alert--success']}`}>
-                        {t('label.admin.saved')}
-                    </div>
-                )}
-                {saveStatus === 'error' && (
-                    <div aria-hidden="true" className={`${styles.statuspageio_alert} ${styles['statuspageio_alert--error']}`}>
-                        {t('label.admin.saveError')}
-                    </div>
-                )}
+            <Paper className={styles.statuspageio_card}>
+                <p className={styles.statuspageio_intro}>{t('label.admin.intro')}</p>
 
                 <div className={styles.statuspageio_form}>
-                    <Field label={t('label.admin.pageId')} id="statuspageio-pageId">
+                    <Field label={t('label.admin.pageId')} id="statuspageio-pageId" className={styles.statuspageio_field}>
                         <Input
                             required
                             inputRef={pageIdRef}
                             id="statuspageio-pageId-input"
+                            size="big"
+                            className={styles.statuspageio_input}
                             value={pageId}
                             aria-required="true"
                             aria-invalid={saveStatus === 'error' ? 'true' : undefined}
@@ -126,27 +160,9 @@ const ConfigForm = () => {
                             {t('label.admin.saveError')}
                         </span>
                     )}
-
-                    <div className={styles.statuspageio_actions}>
-                        <Button
-                            buttonRef={saveBtnRef}
-                            type="button"
-                            label={saving ? t('label.admin.saving') : t('label.admin.save')}
-                            variant="primary"
-                            isDisabled={saving}
-                            onClick={handleSave}
-                        />
-                        <Button
-                            type="button"
-                            label={t('label.admin.cancel')}
-                            variant="secondary"
-                            isDisabled={saving}
-                            onClick={handleCancel}
-                        />
-                    </div>
                 </div>
-            </div>
-        </div>
+            </Paper>
+        </LayoutContent>
     );
 };
 

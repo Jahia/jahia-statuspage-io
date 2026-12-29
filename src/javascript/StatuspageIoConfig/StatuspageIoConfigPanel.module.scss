@@ -10,11 +10,16 @@
   border: 0;
 }
 
-.statuspageio_container {
-  font-family: 'Nunito Sans', sans-serif;
-  color: var(--color-dark, #131c21);
-  max-width: 720px;
-  padding: var(--spacing-large, 24px);
+/* The wrapper of LayoutContent wraps its flex column, so the content takes the width of the page. */
+.statuspageio_layout {
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+/* The white card that holds the content of the page, on the grey background of the administration. */
+.statuspageio_card {
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .statuspageio_loading,
@@ -29,43 +34,15 @@
 }
 
 .statuspageio_intro {
-  margin-bottom: var(--spacing-large, 24px);
-  padding: var(--spacing-medium, 16px);
-  background: var(--color-light, #fdfdfd);
-  border-left: 3px solid var(--color-accent, #00a0e3);
-  border-radius: 0 var(--radius, 4px) var(--radius, 4px) 0;
-
-  p {
-    margin: 0 0 var(--spacing-small, 8px);
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    color: #4f5660;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-  }
-
-  a {
-    color: var(--color-accent, #0072b1);
-    text-decoration: underline;
-
-    &:hover {
-      color: var(--color-accent_dark, #005a8e);
-    }
-
-    &:focus-visible {
-      outline: 2px solid #0072b1;
-      outline-offset: 2px;
-    }
-  }
+  margin: 0 0 var(--moon-spacing-medium);
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .statuspageio_alert {
   padding: var(--spacing-small, 8px) var(--spacing-medium, 16px);
   border-radius: var(--radius, 4px);
   font-size: 0.8125rem;
-  margin-bottom: var(--spacing-medium, 16px);
   border: 1px solid transparent;
 
   &--success {
@@ -81,29 +58,43 @@
   }
 }
 
+/* Sits between the header and the scrolling content, so the outcome of a save stays visible next to the Save button. */
+.statuspageio_headerAlert {
+  width: auto;
+  margin: var(--moon-spacing-medium) var(--moon-spacing-large) 0;
+}
+
 .statuspageio_form {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-medium, 16px);
+  max-width: 720px;
 }
 
-.statuspageio_actions {
-  display: flex;
-  gap: var(--spacing-small, 8px);
-  margin-top: var(--spacing-small, 8px);
-}
-
-.statuspageio_page_header h2 {
-  margin: 0;
+/* The doubled class outranks the padding of the Moonstone Field: the field lines up with the text above it. */
+.statuspageio_field.statuspageio_field {
   padding: 0;
-  margin-left: 1.5625rem;
-  font-size: 1.5625rem;
-  line-height: 1.4;
-  width: 80%;
+}
+
+.statuspageio_input {
+  width: min(420px, 100%);
+}
+
+/* The doubled class outranks the light border of the Moonstone Input. #767676 on white = 4.54:1 (SC 1.4.11). */
+.statuspageio_input.statuspageio_input {
+  border-color: #767676;
+
+  /* SC 2.4.7 Focus Visible */
+  /* Moonstone draws a pale focus outline (1.74:1 on white) with a rule of high specificity: the repeated pseudo-class outranks it. */
+  &:focus-within:focus-within {
+    outline: 2px solid #0077cc;
+    outline-offset: 2px;
+    border-color: #0077cc;
+  }
 }
 
 // Scoped to the panel root so the focus ring does not leak to the whole app.
-.statuspageio_root :focus-visible {
+.statuspageio_layout :focus-visible {
   outline: 2px solid #0072b1;
   outline-offset: 2px;
 }
